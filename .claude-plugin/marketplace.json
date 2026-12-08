@@ -1,0 +1,21 @@
+{
+  "name": "pr-design-review",
+  "owner": { "name": "Jorge Verlindo" },
+  "metadata": {
+    "description": "Design review (UX QA) of a pull request against the prototype and the ticket.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "pr-design-review",
+      "source": "./",
+      "description": "Tests a PR's preview against the prototype and the ticket, writes numbered findings with annotated keyframes, fills the GitHub review comment and builds a QA page.",
+      "version": "1.0.0",
+      "author": { "name": "Jorge Verlindo" },
+      "license": "MIT",
+      "keywords": ["design-review", "ux-qa", "pull-request", "prototype", "qa"],
+      "strict": false,
+      "skills": ["./skills/pr-design-review"]
+    }
+  ]
+}

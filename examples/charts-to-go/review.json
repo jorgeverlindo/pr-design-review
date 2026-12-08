@@ -1,0 +1,541 @@
+{
+  "ticket": "CTG-12",
+  "ticketTitle": "Bar charts: locale numbers, legend and Other grouping",
+  "slug": "ctg-12",
+  "rounds": [
+    {
+      "id": "5",
+      "qa": 1,
+      "pr": "5",
+      "date": "Dec 8, 2026",
+      "sub": "bar charts",
+      "prUrl": "https://github.com/jorgeverlindo/chartapp/pull/5",
+      "previewUrl": "https://chartapp-3ir9frjsy-jorgeverlindos-projects.vercel.app/chart-system-builder",
+      "findings": [
+        {
+          "kind": "broken",
+          "area": "Paste",
+          "title": "Pasted Brazilian numbers are read 1,000 times too small",
+          "what": "Paste a Column chart table from a Brazilian sheet, with cells like \"R$ 1.234,50\" and \"R$ 3.870,40\". The axis goes from 0 to 4.0: every value is read as 1.2345, 3.8704. The paste notice still says \"Comma decimals, currency and percent signs were read as numbers.\"",
+          "proto": "The same paste reads 1234.5 and 3870.4. The axis goes from 0 to 4.0K, with steps of 800.",
+          "ticket": "Criterion 1: \"Given a user pastes a cell like `1.234,5` or `R$ 2.500,00`, then the value is read with the comma as the decimal separator (1234.5 and 2500).\"",
+          "todo": "Fix it in the PR: when a cell has both a dot and a comma, the one that comes last is the decimal separator.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "\"R$ 1.234,50\" is drawn as 1.2",
+              "file": "p-paste.png",
+              "crop": [
+                40,
+                150,
+                2140,
+                1420
+              ],
+              "marks": [
+                {
+                  "box": [
+                    622,
+                    290,
+                    668,
+                    690
+                  ]
+                },
+                {
+                  "box": [
+                    529,
+                    1320,
+                    970,
+                    1402
+                  ]
+                },
+                {
+                  "box": [
+                    56,
+                    1000,
+                    1240,
+                    1112
+                  ]
+                }
+              ],
+              "notes": [
+                "The axis tops out at 4.0. The six months are drawn between 1.2 and 3.9.",
+                "The cell holds \"R$ 1.234,50\", one thousand two hundred thirty-four reais.",
+                "The notice says comma decimals were read as numbers, so nothing warns the user."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "The same paste on an axis up to 4.0K",
+              "file": "x-paste.png",
+              "crop": [
+                40,
+                150,
+                2140,
+                1420
+              ],
+              "marks": [
+                {
+                  "box": [
+                    622,
+                    266,
+                    674,
+                    690
+                  ]
+                }
+              ],
+              "notes": [
+                "0, 800, 1.6K up to 4.0K: \"R$ 1.234,50\" is 1234.5 and the June column reaches 3870.4."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "broken",
+          "area": "Stacked tooltip",
+          "title": "The stacked tooltip's Total leaves out Other",
+          "what": "On a Stacked column with 10 series, hover Jun. The tooltip lists Other at 98 and Total at 2,086. 2,086 is the sum without Other; with it, the column adds up to 2,184.",
+          "proto": "Hovering Jun lists every series, Other at 180, and Total at 2,184, the full height of the column.",
+          "ticket": "Criterion 4: \"hovering a category shows each series and a Total row with the sum of every stacked segment, Other included.\"",
+          "todo": "Fix it in the PR: add Other to the Total, so the Total always matches the column's height.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "Total is 2,086, without Other",
+              "file": "p-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                1420
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1818,
+                    1292,
+                    2160,
+                    1336
+                  ]
+                },
+                {
+                  "box": [
+                    1818,
+                    1334,
+                    2160,
+                    1384
+                  ]
+                }
+              ],
+              "notes": [
+                "Other is in the list, at 98.",
+                "Total is 2,086: the other series without Other. The column is 2,184 tall."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "Total is 2,184, Other included",
+              "file": "x-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                1420
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1818,
+                    1296,
+                    2160,
+                    1344
+                  ]
+                }
+              ],
+              "notes": [
+                "Total is 2,184, every segment of the Jun column, Other included."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "diff",
+          "area": "Bar marks",
+          "title": "Columns are 36px and rounded at both ends",
+          "what": "A new chart opens with Bar width at 36px. On Grouped column, each column is 36px wide and its corners are rounded at the baseline too, so the columns float above the axis.",
+          "proto": "Bar width starts at 24px, and the hint under it says \"24 px or thinner reads best.\" Corners are rounded 4px on the data end only; the baseline is square and sits flat on the axis.",
+          "ticket": "Criterion 2: \"Bars and columns are 24px wide at most, rounded on the data end only, with a square baseline.\"",
+          "todo": "Fix it in the PR: set the default Bar width back to 24px and keep the baseline corners square.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "36px columns, rounded on the baseline too",
+              "file": "p-bars.png",
+              "crop": [
+                290,
+                760,
+                1000,
+                1262
+              ],
+              "dispW": 1100,
+              "marks": [
+                {
+                  "box": [
+                    310,
+                    852,
+                    396,
+                    1172
+                  ]
+                },
+                {
+                  "box": [
+                    306,
+                    1178,
+                    400,
+                    1218
+                  ]
+                }
+              ],
+              "notes": [
+                "Americas, Q1 '25: 36px wide.",
+                "The corners at the baseline are rounded, so the column lifts off the axis."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "24px columns, square on the baseline",
+              "file": "x-bars.png",
+              "crop": [
+                290,
+                760,
+                1000,
+                1262
+              ],
+              "dispW": 1100,
+              "marks": [
+                {
+                  "box": [
+                    348,
+                    852,
+                    406,
+                    1170
+                  ]
+                },
+                {
+                  "box": [
+                    342,
+                    1178,
+                    412,
+                    1218
+                  ]
+                }
+              ],
+              "notes": [
+                "24px wide, 4px radius on the data end.",
+                "Square corners at the baseline: the column sits flat on the axis."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "diff",
+          "area": "Legend",
+          "title": "A one-series chart shows a legend",
+          "what": "On a Column chart with one series (\"Signups\"), a legend with one item, \"Signups\", sits under the subtitle.",
+          "proto": "No legend with one series. The title names what is drawn, and the plot starts right under the subtitle.",
+          "ticket": "Criterion 3: \"The legend shows only when the chart has two or more series. A single series is named by the title.\"",
+          "todo": "Fix it in the PR: draw the legend only from two series up.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "A one-item legend under the subtitle",
+              "file": "p-legend.png",
+              "crop": [
+                200,
+                290,
+                1960,
+                1340
+              ],
+              "marks": [
+                {
+                  "box": [
+                    240,
+                    436,
+                    378,
+                    486
+                  ]
+                }
+              ],
+              "notes": [
+                "\"Signups\" is the only series. The legend repeats it and pushes the plot down."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "No legend with one series",
+              "file": "x-legend.png",
+              "crop": [
+                200,
+                290,
+                1960,
+                1340
+              ],
+              "marks": [
+                {
+                  "box": [
+                    240,
+                    322,
+                    720,
+                    420
+                  ]
+                }
+              ],
+              "notes": [
+                "Title and subtitle, then the plot. No legend: the title, \"Signups by channel\", names the series."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "pm",
+          "area": "Other",
+          "title": "Other: group past 7 series or past 8?",
+          "what": "With 10 series, the build keeps 8 and groups 2 into Other, as the ticket says. The palette has 7 colors, so the 8th series, Events, is drawn in the same grey as Other. The legend shows two grey swatches, and the two top segments of each column can't be told apart.",
+          "proto": "The prototype keeps 7 series, one per palette color, and groups the rest into Other. Every series has its own color and Other is the only grey.",
+          "ticket": "Criterion 5: \"When a chart has more than 8 series, the smallest by total are grouped into one \"Other\" series.\"",
+          "todo": "Question for the PM: keep the ticket's 8 (and add an 8th color to every palette), or the prototype's 7? Proposal: 7, the palette's size, and update the ticket.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "Events and Other share one grey",
+              "file": "p-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                880
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1480,
+                    436,
+                    1738,
+                    486
+                  ]
+                },
+                {
+                  "box": [
+                    1738,
+                    620,
+                    1826,
+                    686
+                  ]
+                }
+              ],
+              "notes": [
+                "Events, the 8th series, has the Other grey: two grey swatches in the legend.",
+                "In Jun, Events and Other are two grey segments stacked together."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "7 series and Other",
+              "file": "x-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                880
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1480,
+                    436,
+                    1590,
+                    486
+                  ]
+                }
+              ],
+              "notes": [
+                "7 colors, then Other in grey. Events and the smaller series are inside Other."
+              ]
+            }
+          ]
+        }
+      ],
+      "works": [
+        "Pasting a table asks first: \"Pasting replaced the table\", with Append instead, Undo paste and Done.",
+        "Each series' value in the stacked tooltip matches the table (Jun: Organic search 556, Direct 409, Referral 314).",
+        "Corner radius Square, Soft and Round still apply to every column.",
+        "The plain US format (\"1,234.5\") and plain integers are read right."
+      ],
+      "notTested": [
+        "Pasting from Excel on Windows (only tested a tab-separated paste in Chrome on macOS).",
+        "Horizontal bars and the mobile bottom sheet.",
+        "Dark mode and Export: Export is out of scope in CTG-12."
+      ],
+      "notes": [
+        "Tested on the PR 5 preview in Chrome on macOS, 1440 × 860, against the 2.0 prototype at chartstogo.io.",
+        "Test data lives in the browser only (localStorage). It was cleared after the test.",
+        "The tables are in examples/charts-to-go of the pr-design-review repo, so the test can be repeated."
+      ]
+    },
+    {
+      "id": "5-2",
+      "qa": 2,
+      "pr": "5",
+      "date": "Dec 9, 2026",
+      "sub": "after fixes",
+      "prUrl": "https://github.com/jorgeverlindo/chartapp/pull/5",
+      "previewUrl": "https://chartapp-kj5h86h49-jorgeverlindos-projects.vercel.app/chart-system-builder",
+      "findings": [
+        {
+          "kind": "diff",
+          "area": "Bar marks",
+          "title": "Columns are still rounded at the baseline",
+          "what": "Bar width now starts at 24px, as in the prototype. The corners at the baseline are still rounded 4px, so each column lifts off the axis by its radius.",
+          "proto": "Corners are rounded 4px on the data end only; the baseline is square and sits flat on the axis.",
+          "ticket": "Criterion 2: \"Bars and columns are 24px wide at most, rounded on the data end only, with a square baseline.\"",
+          "todo": "Fix it in the PR: draw the baseline corners square. The 4px radius stays on the data end.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "Rounded corners on the baseline",
+              "file": "p2-bars.png",
+              "crop": [
+                290,
+                760,
+                1000,
+                1262
+              ],
+              "dispW": 1100,
+              "marks": [
+                {
+                  "box": [
+                    342,
+                    1178,
+                    412,
+                    1218
+                  ]
+                }
+              ],
+              "notes": [
+                "24px now, but the corners at the baseline are still rounded: the column lifts off the axis."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "24px columns, square on the baseline",
+              "file": "x-bars.png",
+              "crop": [
+                290,
+                760,
+                1000,
+                1262
+              ],
+              "dispW": 1100,
+              "marks": [
+                {
+                  "box": [
+                    342,
+                    1178,
+                    412,
+                    1218
+                  ]
+                }
+              ],
+              "notes": [
+                "Square corners at the baseline: the column sits flat on the axis."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "pm",
+          "area": "Other",
+          "title": "Other: group past 7 series or past 8?",
+          "what": "Unchanged from QA 1, waiting on the PM. With 10 series, the build keeps 8 and groups 2 into Other, as the ticket says. The palette has 7 colors, so the 8th series, Events, is drawn in the same grey as Other. The legend shows two grey swatches, and the two top segments of each column can't be told apart.",
+          "proto": "The prototype keeps 7 series, one per palette color, and groups the rest into Other. Every series has its own color and Other is the only grey.",
+          "ticket": "Criterion 5: \"When a chart has more than 8 series, the smallest by total are grouped into one \"Other\" series.\"",
+          "todo": "Question for the PM: keep the ticket's 8 (and add an 8th color to every palette), or the prototype's 7? Proposal: 7, the palette's size, and update the ticket.",
+          "cards": [
+            {
+              "kind": "problem",
+              "title": "Events and Other share one grey",
+              "file": "p2-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                880
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1480,
+                    436,
+                    1738,
+                    486
+                  ]
+                },
+                {
+                  "box": [
+                    1738,
+                    620,
+                    1826,
+                    686
+                  ]
+                }
+              ],
+              "notes": [
+                "Events, the 8th series, has the Other grey: two grey swatches in the legend.",
+                "In Jun, Events and Other are two grey segments stacked together."
+              ]
+            },
+            {
+              "kind": "expected",
+              "title": "7 series and Other",
+              "file": "x-stack.png",
+              "crop": [
+                200,
+                280,
+                2200,
+                880
+              ],
+              "marks": [
+                {
+                  "box": [
+                    1480,
+                    436,
+                    1590,
+                    486
+                  ]
+                }
+              ],
+              "notes": [
+                "7 colors, then Other in grey. Events and the smaller series are inside Other."
+              ]
+            }
+          ]
+        }
+      ],
+      "works": [
+        "Finding 1 from QA 1 is fixed: \"R$ 1.234,50\" is read as 1234.5 and the axis goes to 4.0K.",
+        "Finding 2 from QA 1 is fixed: the stacked tooltip's Total is 2,184 in Jun, Other included.",
+        "Finding 4 from QA 1 is fixed: a one-series Column chart has no legend.",
+        "Half of finding 3 from QA 1 is fixed: Bar width starts at 24px.",
+        "Everything in the QA 1 Works list still works."
+      ],
+      "notTested": [
+        "Pasting from Excel on Windows (only tested a tab-separated paste in Chrome on macOS).",
+        "Horizontal bars and the mobile bottom sheet.",
+        "Dark mode and Export: Export is out of scope in CTG-12."
+      ],
+      "notes": [
+        "Re-tested on the new PR 5 preview after the fix commit, same browser, size and test tables as QA 1.",
+        "Test data lives in the browser only (localStorage). It was cleared after the test."
+      ]
+    }
+  ]
+}

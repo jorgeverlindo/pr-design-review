@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    .bg{fill:#ffffff}.card{fill:#F6F5F9;stroke:#E3E1E8}.ink{fill:#1F1D25}.mute{fill:#686576}.line{stroke:#B5B2BF}.dot{fill:#B5B2BF}.num{fill:#1F1D25}.you{fill:#FFF6E8;stroke:#F2C98A}.out{fill:#ffffff;stroke:#CAC9CF}
+    @media (prefers-color-scheme: dark){.bg{fill:#0d1117}.card{fill:#161b22;stroke:#30363d}.ink{fill:#E6EDF3}.mute{fill:#8B949E}.line{stroke:#484F58}.dot{fill:#484F58}.num{fill:#484F58}.you{fill:#2B2111;stroke:#6B4E1F}.out{fill:#0d1117;stroke:#30363d}}
+    .t{font-size:14px;font-weight:600}.s{font-size:12px}.n{font-size:11px;font-weight:700;fill:#fff}.h{font-size:11px;letter-spacing:.08em;font-weight:600}
+  </style>
+  <rect class="bg" width="960" height="400" rx="12"/>
+
+  <text class="mute h" x="32" y="40">YOU SHARE</text>
+  <g>
+    <rect class="card" x="32" y="56" width="168" height="62" rx="8"/>
+    <text class="ink t" x="48" y="82">PR link</text><text class="mute s" x="48" y="102">and its preview URL</text>
+    <rect class="card" x="32" y="130" width="168" height="62" rx="8"/>
+    <text class="ink t" x="48" y="156">Ticket</text><text class="mute s" x="48" y="176">Jira, Linear, GitHub issue</text>
+    <rect class="card" x="32" y="204" width="168" height="62" rx="8"/>
+    <text class="ink t" x="48" y="230">Prototype</text><text class="mute s" x="48" y="250">the design to match</text>
+  </g>
+  <path class="line" d="M200 87 H226 M200 161 H226 M200 235 H226 M226 87 V235 M226 161 H252" fill="none" stroke-width="1.5"/>
+
+  <text class="mute h" x="256" y="40">THE SKILL</text>
+  <g>
+    <rect class="card" x="256" y="56" width="196" height="80" rx="8"/>
+    <circle cx="276" cy="80" r="10" class="num"/><text class="n" x="276" y="84" text-anchor="middle">1</text>
+    <text class="ink t" x="294" y="85">Reads everything</text><text class="mute s" x="276" y="108">every criterion, every screen</text><text class="mute s" x="276" y="124">and state of the prototype</text>
+    <rect class="card" x="256" y="148" width="196" height="80" rx="8"/>
+    <circle cx="276" cy="172" r="10" class="num"/><text class="n" x="276" y="176" text-anchor="middle">2</text>
+    <text class="ink t" x="294" y="177">Tests the preview</text><text class="mute s" x="276" y="200">in your Chrome, case by case;</text><text class="mute s" x="276" y="216">measures, never guesses</text>
+    <rect class="card" x="256" y="240" width="196" height="80" rx="8"/>
+    <circle cx="276" cy="264" r="10" class="num"/><text class="n" x="276" y="268" text-anchor="middle">3</text>
+    <text class="ink t" x="294" y="269">Writes findings</text>
+    <rect x="276" y="282" width="10" height="10" rx="2" fill="#D2323F"/><text class="mute s" x="291" y="291">Broken</text>
+    <rect x="340" y="282" width="10" height="10" rx="2" fill="#E17613"/><text class="mute s" x="355" y="291">Built differently</text>
+    <rect x="276" y="300" width="10" height="10" rx="2" fill="#0E8A8A"/><text class="mute s" x="291" y="309">PM input</text>
+    <rect x="352" y="300" width="10" height="10" rx="2" fill="#686576"/><text class="mute s" x="367" y="309">Optional</text>
+  </g>
+  <path class="line" d="M354 136 V148 M354 228 V240" stroke-width="1.5"/>
+  <path class="line" d="M452 280 H486" stroke-width="1.5"/>
+
+  <g>
+    <rect class="you" x="486" y="240" width="168" height="80" rx="8"/>
+    <text class="ink t" x="502" y="266">You edit the list</text><text class="mute s" x="502" y="288">reorder, rewrite, merge,</text><text class="mute s" x="502" y="304">add what only you know</text>
+  </g>
+  <path class="line" d="M570 240 V200" stroke-width="1.5"/>
+  <g>
+    <rect class="card" x="486" y="140" width="168" height="60" rx="8"/>
+    <circle cx="506" cy="164" r="10" class="num"/><text class="n" x="506" y="168" text-anchor="middle">4</text>
+    <text class="ink t" x="524" y="169">review.json</text><text class="mute s" x="506" y="190">one file per ticket</text>
+  </g>
+  <path class="line" d="M654 170 H690 M690 87 V313 M690 87 H716 M690 200 H716 M690 313 H716" fill="none" stroke-width="1.5"/>
+
+  <text class="mute h" x="716" y="40">YOU GET</text>
+  <g>
+    <rect class="out" x="716" y="56" width="212" height="62" rx="8"/>
+    <rect x="732" y="70" width="32" height="14" rx="3" fill="#D2323F"/><rect x="732" y="88" width="32" height="14" rx="3" fill="#2E8B57"/>
+    <text class="ink t" x="776" y="82">Annotated keyframes</text><text class="mute s" x="776" y="102">problem vs expected</text>
+    <rect class="out" x="716" y="169" width="212" height="62" rx="8"/>
+    <text class="ink t" x="732" y="195">GitHub review comment</text><text class="mute s" x="732" y="215">filled in, you submit it</text>
+    <rect class="out" x="716" y="282" width="212" height="62" rx="8"/>
+    <text class="ink t" x="732" y="308">QA page</text><text class="mute s" x="732" y="328">one version per QA round</text>
+  </g>
+  <text class="mute s" x="32" y="376">Nothing is posted, submitted, committed or pushed without your yes. The skill never types a password.</text>
+</svg>
